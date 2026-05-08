@@ -1,67 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="about.css">
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="shortcut icon" href="/favicon.ico" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-		<link rel="manifest" href="/site.webmanifest" />
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="about.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>About - THE.co</title>
 
-    <body>
+    <!-- JavaScript for Competencies Menu -->
+    <script>
+      function openMenu() {
+        document.getElementById("competencies").style.width = "50%";
+        document.addEventListener("click", outsideClickListener);
+      }
 
-        <header class="header">
-            <a href="#" class="logo">THE.co</a>
+      function closeMenu() {
+        document.getElementById("competencies").style.width = "0";
+        document.removeEventListener("click", outsideClickListener);
+      }
 
-            <nav class="navbar">
-                <a href="index.html">Home</a>
-                <a href="about.html" class="active">About</a>
-                <a href="services.html">Services</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-        </header>
+      function outsideClickListener(event) {
+        const menu = document.getElementById("competencies");
+        if (
+          !document.getElementById("competencies").contains(event.target) &&
+          !event.target.classList.contains("openbtn")
+        ) {
+          closeMenu();
+        }
+      }
+    </script>
+  </head>
 
-        <section class="about">
-            <div class="about-content">
-                <h1>Hi, I'm The BEN</h1>
-                <h3>InfoTech Solutions Provider</h3>
-                <h5>Hardware • Software • Networking • IoT • AI • Graphic & Web Design</h5>
-                <p>A young energetic and enthusiastic individual who intends to use my knowledge, skills and abilities as an efficient tool to either maintain or increase the level of productivity in any corporate or personal chosen field of endeavor.</p>
-                <div class="btn-box">
-                    <a href="competencies.html">Competencies</a>
-                    <a href="achievements.html">Achievements</a>
-                </div>
-            </div>
+  <body>
+    <header class="header">
+      <a href="#" class="logo">THE.co</a>
 
-            <!-- <span class="about-imgHover"></span> -->
-        </section>
+      <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
-        <footer class="footer">
+    <section class="about">
+      <div class="about-content">
+        <h1>Hi, I'm The BEN</h1>
+        <h3>InfoTech Solutions Provider</h3>
+        <h5>
+          Hardware • Software • Networking • IoT • AI • Graphic & Web Design
+        </h5>
+        <p>
+          A young energetic and enthusiastic individual who intends to use my
+          knowledge, skills and abilities as an efficient tool to either
+          maintain or increase the level of productivity in any corporate or
+          personal chosen field of endeavor.
+        </p>
+        <div class="btn-box">
+          <a href="#competencies" class="openbtn" onclick="openMenu()"
+            >Competencies</a
+          >
+          <a href="achievements.html">Achievements</a>
+        </div>
+      </div>
 
-            <div class="socials">
-                <a href="https://www.facebook.com/acheampongb530"><i class='bx bxl-facebook'></i></a>
-                <a href="https://x.com/lihl_theben"><i class='bx bx-x'></i></a>
-                <a href="https://www.instagram.com/lihl_theben"><i class='bx bxl-instagram'></i></a>
-                <a href="https://www.linkedin.com/in/benjamin-acheampong-629a96330/"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://telegram.me/lihl_theben"><i class='bx bxl-telegram'></i></a>
-                <a href="https://www.tiktok.com/@lihl_theben"><i class='bx bxl-tiktok'></i></a>
-                <a href="https://wa.me/+233575608629"><i class='bx bxl-whatsapp'></i></a>
-                <a href="mailto:acheampongb530@gmail.com"><i class='bx bxl-gmail'></i></a>
-                <a href="https://www.snapchat.com/@lihl_theben"><i class='bx bxl-snapchat'></i></a>
-				<a href="https://www.github.com/theben30"><i class='bx bxl-github'></i></a>
-            </div>
+      <div id="competencies" class="competencies">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()"
+          >×</a
+        >
+        <h1>My Core Competencies</h1>
+        <h3>
+          Savvy and experienced in the following Technical and Technology
+          aspects
+        </h3>
+        <ul>
+          <li>Professional IT solutions expert in hardware and networking.</li>
+          <li>Skilled in software development and programming.</li>
+          <li>Experienced in database management and administration.</li>
+          <li>Knowledgeable in cybersecurity and data protection.</li>
+          <li>Proficient in cloud computing and virtualization.</li>
+          <li>Capable of managing and maintaining IT infrastructure.</li>
+          <li>Proficient in Windows, macOS, and Linux environments.</li>
+          <li>Server installation and administration (Windows and Linux).</li>
+          <li>Surveillance systems installation and administration.</li>
+          <li>
+            Proficient in Security Operations analysis and investigations.
+          </li>
+          <li>Creative writer, content developer and digital marketer.</li>
+          <li>
+            Hands-on experience with productivity tools for document creation,
+            data analysis, presentations, and communication (Microsoft Office
+            Suite/365).
+          </li>
+          <li>Versatile in playing multiple and diverse roles.</li>
+        </ul>
+      </div>
+    </section>
 
-            <div class="footer-right">
-                © 2026 THE Group of Companies. All Rights Reserved.
-            </div>
+    <footer class="footer">
+      <div class="socials">
+        <a href="https://www.facebook.com/acheampongb530"
+          ><i class="bx bxl-facebook"></i
+        ></a>
+        <a href="https://x.com/lihl_theben"><i class="bx bx-x"></i></a>
+        <a href="https://www.instagram.com/lihl_theben"
+          ><i class="bx bxl-instagram"></i
+        ></a>
+        <a href="https://www.linkedin.com/in/benjamin-acheampong-629a96330/"
+          ><i class="bx bxl-linkedin"></i
+        ></a>
+        <a href="https://telegram.me/lihl_theben"
+          ><i class="bx bxl-telegram"></i
+        ></a>
+        <a href="https://www.tiktok.com/@lihl_theben"
+          ><i class="bx bxl-tiktok"></i
+        ></a>
+        <a href="https://wa.me/+233575608629"
+          ><i class="bx bxl-whatsapp"></i
+        ></a>
+        <a href="mailto:acheampongb530@gmail.com"
+          ><i class="bx bxl-gmail"></i
+        ></a>
+        <a href="https://www.snapchat.com/@lihl_theben"
+          ><i class="bx bxl-snapchat"></i
+        ></a>
+        <a href="https://www.github.com/theben30"
+          ><i class="bx bxl-github"></i
+        ></a>
+      </div>
 
-        </footer>
-    </body>
-
+      <div class="footer-right">
+        © 2026 THE Group of Companies. All Rights Reserved.
+      </div>
+    </footer>
+    <!--
+    <script>
+        const menu = document.getElementById("competencies");
+        
+        function openMenu() {
+        menu.style.width = "500px";
+        // Add event listener to detect clicks outside
+        document.addEventListener("click", outsideClickListener);
+        }
+        
+        function closeMenu() {
+        menu.style.width = "0";
+        // Remove listener when menu closes
+        document.removeEventListener("click", outsideClickListener);
+        }
+        
+        function outsideClickListener(event) {
+            // If click is outside the menu and not on the hamburger button
+            if (!menu.contains(event.target) && !event.target.classList.contains("openbtn")) {
+        closeMenu();
+            }
+        }
+    </script>
+-->
+  </body>
 </html>
