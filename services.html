@@ -3,7 +3,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE.co - Services</title>
     <link rel="stylesheet" href="services.css" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
@@ -15,25 +17,33 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- JavaScript for services-menu Menu -->
+    <!-- JavaScript for Competencies Menu -->
     <script>
-      function openMenu() {
-        document.getElementById("services-menu").style.width = "50%";
+      let activeSlide = null;
+
+      function openMenu(id) {
+        const menu = document.getElementById(id);
+        menu.style.width = "50%";
+        activeSlide = menu;
         document.addEventListener("click", outsideClickListener);
       }
 
-      function closeMenu() {
-        document.getElementById("services-menu").style.width = "0";
+      function closeMenu(id) {
+        const menu = document.getElementById(id);
+        menu.style.width = "0";
+        activeSlide = null;
         document.removeEventListener("click", outsideClickListener);
       }
 
       function outsideClickListener(event) {
-        const menu = document.getElementById("services-menu");
         if (
-          !document.getElementById("services-menu").contains(event.target) &&
+          activeSlide &&
+          !activeSlide.contains(event.target) &&
           !event.target.classList.contains("openbtn")
         ) {
-          closeMenu();
+          activeSlide.style.width = "0";
+          activeSlide = null;
+          document.removeEventListener("click", outsideClickListener);
         }
       }
     </script>
@@ -41,7 +51,7 @@
 
   <body>
     <header class="header">
-      <a href="#" class="logo">THE.co</a>
+      <a href="index.html" class="logo">THE.co</a>
 
       <nav class="navbar">
         <a href="index.html">Home</a>
@@ -63,28 +73,71 @@
           I offer a wide range of IT services to help businesses thrive in the
           digital age tailored to their specific needs.
         </p>
+
         <div class="btn-box">
-          <a href="#services-menu" class="openbtn" onclick="openMenu()"
+          <a
+            href="#it-consultancy"
+            class="openbtn"
+            onclick="openMenu('it-consultancy')"
             >IT Consultancy</a
           >
-          <a href="#">Network Setup & Management</a>
-          <a href="#">Cybersecurity Solutions</a>
+          <a
+            href="#networking-menu"
+            class="openbtn"
+            onclick="openMenu('networking-menu')"
+            >Network Setup & Management</a
+          >
+          <a
+            href="#cybersecurity-menu"
+            class="openbtn"
+            onclick="openMenu('cybersecurity-menu')"
+            >Cybersecurity Solutions</a
+          >
         </div>
+
         <div class="btn-box">
-          <a href="#">Cloud Services</a>
-          <a href="#">Software Development</a>
-          <a href="#">Graphic & Web Design</a>
+          <a href="#cloud-menu" class="openbtn" onclick="openMenu('cloud-menu')"
+            >Cloud Services</a
+          >
+          <a
+            href="#software-development-menu"
+            class="openbtn"
+            onclick="openMenu('software-development-menu')"
+            >Software Development</a
+          >
+          <a
+            href="#web-design-menu"
+            class="openbtn"
+            onclick="openMenu('web-design-menu')"
+            >Graphic & Web Design</a
+          >
         </div>
+
         <div class="btn-box">
-          <a href="#">Hardware Repair</a>
-          <a href="#">Software Development</a>
-          <a href="#">IoT Solutions</a>
+          <a
+            href="#hardware-repair-menu"
+            class="openbtn"
+            onclick="openMenu('hardware-repair-menu')"
+            >Hardware Repair</a
+          >
+          <a href="#cctv-menu" class="openbtn" onclick="openMenu('cctv-menu')"
+            >CCTV Solutions</a
+          >
+          <a
+            href="#iot-solutions-menu"
+            class="openbtn"
+            onclick="openMenu('iot-solutions-menu')"
+            >IoT Solutions</a
+          >
         </div>
       </div>
 
-      <div id="services-menu" class="services-menu">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()"
-          >×</a
+      <div id="it-consultancy" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('it-consultancy')"
+          >×</span
         >
         <h1>IT Consultancy</h1>
         <p>
@@ -92,6 +145,135 @@
           their technology infrastructure, improve efficiency, and achieve their
           goals. My consultancy services include IT strategy development, system
           architecture design, technology assessment, and project management.
+        </p>
+      </div>
+
+      <div id="networking-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('networking-menu')"
+          >×</span
+        >
+        <h1>Network Setup & Management</h1>
+        <p>
+          I offer comprehensive network setup and management services to ensure
+          your business has a reliable and secure network infrastructure. My
+          services include network design, installation, configuration, and
+          ongoing maintenance to keep your network running smoothly.
+        </p>
+      </div>
+
+      <div id="cybersecurity-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('cybersecurity-menu')"
+          >×</span
+        >
+        <h1>Cybersecurity Solutions</h1>
+        <p>
+          I provide comprehensive cybersecurity solutions to protect your
+          business from evolving threats. My services include risk assessment,
+          security auditing, incident response, and ongoing monitoring to keep
+          your systems secure.
+        </p>
+      </div>
+
+      <div id="cloud-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('cloud-menu')"
+          >×</span
+        >
+        <h1>Cloud Services</h1>
+        <p>
+          I offer comprehensive cloud services to help your business leverage
+          the power of cloud computing. My services include cloud migration,
+          cloud architecture design, and ongoing cloud management to ensure your
+          systems are running efficiently in the cloud.
+        </p>
+      </div>
+
+      <div id="software-development-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('software-development-menu')"
+          >×</span
+        >
+        <h1>Software Development</h1>
+        <p>
+          I offer comprehensive software development services to help your
+          business create custom applications and solutions. My services include
+          requirement analysis, system design, development, testing, and
+          maintenance to ensure your software meets your needs and performs
+          well.
+        </p>
+      </div>
+
+      <div id="web-design-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('web-design-menu')"
+          >×</span
+        >
+        <h1>Graphic & Web Design</h1>
+        <p>
+          I offer comprehensive graphic and web design services to help your
+          business create a strong online presence. My services include logo
+          design, branding, website design, and ongoing design support to ensure
+          your business stands out in the digital landscape.
+        </p>
+      </div>
+
+      <div id="hardware-repair-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('hardware-repair-menu')"
+          >×</span
+        >
+        <h1>Hardware Repair</h1>
+        <p>
+          I offer comprehensive hardware repair services to ensure your business
+          has the right equipment for optimal performance. My services include
+          hardware diagnostics, repair, and replacement to keep your systems
+          running smoothly.
+        </p>
+      </div>
+
+      <div id="cctv-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('cctv-menu')"
+          >×</span
+        >
+        <h1>CCTV Solutions</h1>
+        <p>
+          I offer comprehensive CCTV solutions to help your business enhance
+          security and surveillance capabilities. My services include system
+          design, installation, configuration, and ongoing maintenance to ensure
+          your security infrastructure is robust and reliable.
+        </p>
+      </div>
+
+      <div id="iot-solutions-menu" class="services-menu">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('iot-solutions-menu')"
+          >×</span
+        >
+        <h1>Internet of Things (IoT)</h1>
+        <p>
+          I offer comprehensive IoT solutions to help your business leverage the
+          power of connected devices. My services include IoT strategy, device
+          development, platform integration, and ongoing management to ensure
+          your IoT systems are running efficiently.
         </p>
       </div>
     </section>

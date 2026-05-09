@@ -309,23 +309,27 @@ body {
   }
 }
 
-/* Competencies (hidden by default) */
-.competencies {
+/* slideright (hidden by default) */
+.slideright {
   height: 100%; /* full height */
   width: 0; /* start hidden */
   position: fixed;
   top: 0;
   right: 0;
-  background-color: #081b29;
+  background: rgba(0, 0, 0, 0.3);
+  background-size: cover;
+  background-position: center;
   overflow-x: hidden;
   transition: 0.3s; /* smooth slide */
   padding-top: 60px;
   max-height: calc(100% - 60px); /* account for header and footer */
   overflow-y: auto;
+  backdrop-filter: blur(30px);
+  z-index: 50;
 }
 
 /* Close button */
-.competencies .closebtn {
+.slideright .closebtn {
   position: absolute;
   top: 50px;
   right: 25px;
@@ -334,7 +338,7 @@ body {
   cursor: pointer;
 }
 
-.competencies a {
+.slideright span {
   padding: 30px 10px;
   background: #00abf0;
   border: 2px solid #00abf0;
@@ -350,31 +354,52 @@ body {
   position: relative;
 }
 
-.competencies a:hover {
+.slideright span:hover {
   background: transparent;
 }
 
-.competencies h1 {
+.slideright h1 {
   position: relative;
   font-size: 56px;
   font-weight: 700;
   line-height: 1.2;
-  left: 20px;
+  margin-left: 20px;
 }
 
-.competencies h3 {
+.slideright h3 {
   position: relative;
   font-size: 32px;
   font-weight: 700;
   color: #00abf0;
-  left: 20px;
+  margin-left: 20px;
 }
 
-.competencies li {
+.slideright li {
   position: relative;
   font-size: 16px;
-  margin: 20px 0 30px;
-  left: 20px;
+  margin-left: 20px;
+}
+
+.slideright p {
+  position: relative;
+  font-size: 16px;
+  margin-left: 20px;
+  margin-right: 20px;
+  text-indent: 40px;
+}
+
+.slideright a {
+  font-size: 18px;
+  color: #ededed;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 35px;
+  transition: 0.3s;
+}
+
+.slideright a:hover,
+.slideright a.active {
+  color: #00abf0;
 }
 
 /* KEYFRAMES ANIMATION */

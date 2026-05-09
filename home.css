@@ -316,12 +316,15 @@ body {
   position: fixed;
   top: 0;
   right: 0;
-  background-color: #081b29;
+  background: url("imgHover.JPG") no-repeat;
+  background-size: cover;
+  background-position: center;
   overflow-x: hidden;
   transition: 0.3s; /* smooth slide */
   padding-top: 100px;
   max-height: calc(100% - 60px); /* account for header and footer */
   overflow-y: auto;
+  z-index: 50;
 }
 
 /* Close button */

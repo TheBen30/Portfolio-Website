@@ -3,7 +3,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE.co - About</title>
     <link rel="stylesheet" href="about.css" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
@@ -18,23 +20,31 @@
 
     <!-- JavaScript for Competencies Menu -->
     <script>
-      function openMenu() {
-        document.getElementById("competencies").style.width = "50%";
+      let activeSlide = null;
+
+      function openMenu(id) {
+        const menu = document.getElementById(id);
+        menu.style.width = "50%";
+        activeSlide = menu;
         document.addEventListener("click", outsideClickListener);
       }
 
-      function closeMenu() {
-        document.getElementById("competencies").style.width = "0";
+      function closeMenu(id) {
+        const menu = document.getElementById(id);
+        menu.style.width = "0";
+        activeSlide = null;
         document.removeEventListener("click", outsideClickListener);
       }
 
       function outsideClickListener(event) {
-        const menu = document.getElementById("competencies");
         if (
-          !document.getElementById("competencies").contains(event.target) &&
+          activeSlide &&
+          !activeSlide.contains(event.target) &&
           !event.target.classList.contains("openbtn")
         ) {
-          closeMenu();
+          activeSlide.style.width = "0";
+          activeSlide = null;
+          document.removeEventListener("click", outsideClickListener);
         }
       }
     </script>
@@ -42,14 +52,16 @@
 
   <body>
     <header class="header">
-      <a href="#" class="logo">THE.co</a>
+      <a href="index.html" class="logo">THE.co</a>
 
       <nav class="navbar">
         <a href="index.html">Home</a>
         <a href="about.html" class="active">About</a>
         <a href="services.html">Services</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="contact.html">Contact</a>
+        <a href="/index.html/#contact" class="openbtn" onclick="openMenu()"
+          >Contact</a
+        >
       </nav>
     </header>
 
@@ -67,22 +79,30 @@
           personal chosen field of endeavor.
         </p>
         <div class="btn-box">
-          <a href="#competencies" class="openbtn" onclick="openMenu()"
+          <a
+            href="#competencies"
+            class="openbtn"
+            onclick="openMenu('competencies')"
             >Competencies</a
           >
-          <a href="achievements.html">Achievements</a>
+          <a
+            href="#achievements"
+            class="openbtn"
+            onclick="openMenu('achievements')"
+            >Achievements</a
+          >
         </div>
       </div>
 
-      <div id="competencies" class="competencies">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()"
-          >×</a
+      <div id="competencies" class="slideright">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('competencies')"
+          >×</span
         >
         <h1>My Core Competencies</h1>
-        <h3>
-          Savvy and experienced in the following Technical and Technology
-          aspects
-        </h3>
+        <h3>Savvy and experienced in the following aspects</h3>
         <ul>
           <li>Professional IT solutions expert in hardware and networking.</li>
           <li>Skilled in software development and programming.</li>
@@ -103,6 +123,57 @@
             Suite/365).
           </li>
           <li>Versatile in playing multiple and diverse roles.</li>
+        </ul>
+      </div>
+
+      <div id="achievements" class="slideright">
+        <span
+          href="javascript:void(0)"
+          class="closebtn"
+          onclick="closeMenu('achievements')"
+          >×</span
+        >
+        <h1>Prime Achievements</h1>
+        <h3>Other Certifications and Licenses acquired</h3>
+        <ul>
+          <li>
+            Improving Your Selling Skills (Int. Finance Corporation - Business
+            Edge)
+          </li>
+          <p>
+            Jul. 2015 │
+            <a href="https://rainbow-consult.com/">Rainbow Consult</a>
+          </p>
+          <br />
+          <li>CompTIA A+ Certification</li>
+          <p>
+            Mar. 2016 │
+            <a href="https://ipmctraining.com/">IPMC College of Technology</a>
+          </p>
+          <br />
+          <li>Networking Essentials Plus (Microsoft Partner)</li>
+          <p>
+            Nov. 2016 │
+            <a href="https://ipmctraining.com/">IPMC College of Technology</a>
+          </p>
+          <br />
+          <li>
+            Microsoft Certified Solution Expert in Infrastructure (Microsoft
+            Partner)
+          </li>
+          <p>
+            Mar. 2020 │
+            <a href="https://ipmctraining.com/">IPMC College of Technology</a>
+          </p>
+          <br />
+          <li>Driver License – Class AB</li>
+          <p>Nov. 2023 │ <a href="https://www.dvla.gov.gh/">DVLA Ghana</a></p>
+          <br />
+          <li>Legacy Responsive Web Design V8 (HTML 5 & CSS)</li>
+          <p>
+            Apr. 2026 │ <a href="https://www.freecodecamp.org/">freeCodeCamp</a>
+          </p>
+          <br />
         </ul>
       </div>
     </section>

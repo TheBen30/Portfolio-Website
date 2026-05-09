@@ -318,12 +318,16 @@ body {
   position: fixed;
   top: 0;
   right: 0;
-  background-color: #081b29;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(30px);
+  background-size: cover;
+  background-position: center;
   overflow-x: hidden;
   transition: 0.3s; /* smooth slide */
   padding-top: 60px;
   max-height: calc(100% - 60px); /* account for header and footer */
   overflow-y: auto;
+  z-index: 50;
 }
 
 /* Close button */
@@ -336,7 +340,7 @@ body {
   cursor: pointer;
 }
 
-.services-menu a {
+.services-menu span {
   padding: 30px 10px;
   background: #00abf0;
   border: 2px solid #00abf0;
@@ -352,7 +356,7 @@ body {
   position: relative;
 }
 
-.services-menu a:hover {
+.services-menu span:hover {
   background: transparent;
 }
 
@@ -361,7 +365,7 @@ body {
   font-size: 56px;
   font-weight: 700;
   line-height: 1.2;
-  left: 20px;
+  margin-left: 20px;
 }
 
 .services-menu h3 {
@@ -369,14 +373,15 @@ body {
   font-size: 32px;
   font-weight: 700;
   color: #00abf0;
-  left: 20px;
+  margin-left: 20px;
 }
 
 .services-menu p {
-  position: relative;
+  position: absolute;
   font-size: 16px;
   margin: 20px 0 30px;
-  left: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
 }
 
 /* KEYFRAMES ANIMATION */
